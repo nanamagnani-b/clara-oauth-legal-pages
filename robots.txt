@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://clara.theparkplan.com/sitemap.xml
+
