@@ -1,0 +1,15 @@
+{
+  "name": "clara-oauth-legal-pages",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Páginas legais públicas da ferramenta pessoal independente Clara OC.",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "npm run validate && npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
+
