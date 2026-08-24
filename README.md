@@ -4,9 +4,9 @@ Site estático e independente com as páginas públicas usadas no consentimento 
 
 ## Rotas
 
-- `https://clara.theparkplan.com/`
-- `https://clara.theparkplan.com/politica-de-privacidade`
-- `https://clara.theparkplan.com/termos-de-servico`
+- `https://clara.theparkplan.com.br/`
+- `https://clara.theparkplan.com.br/politica-de-privacidade`
+- `https://clara.theparkplan.com.br/termos-de-servico`
 
 O build mantém os três arquivos HTML solicitados na raiz e também gera `index.html` dentro das duas pastas de rota, evitando 404 nas URLs sem extensão.
 
@@ -31,14 +31,14 @@ npx --yes serve dist
 1. Revise a pull request da branch `codex/feature/oauth-legal-pages` antes de qualquer merge em `main`.
 2. Em **Settings → Pages → Build and deployment**, selecione **GitHub Actions** como origem.
 3. O workflow `.github/workflows/deploy-pages.yml` valida, constrói e publica o artefato estático. Ele também aceita execução manual.
-4. Em **Settings → Pages → Custom domain**, informe `clara.theparkplan.com` e salve.
+4. Em **Settings → Pages → Custom domain**, informe `clara.theparkplan.com.br` e salve.
 5. Depois que o DNS propagar e o GitHub emitir o certificado, ative **Enforce HTTPS**.
 
 O arquivo `CNAME` já está incluído no artefato publicado.
 
 ## DNS exato
 
-Crie no provedor DNS autoritativo de `theparkplan.com` somente este registro para o subdomínio:
+Crie no provedor DNS autoritativo de `theparkplan.com.br` somente este registro para o subdomínio:
 
 | Tipo | Nome/host | Destino/valor |
 | --- | --- | --- |
@@ -49,17 +49,17 @@ Não crie registros `A` ou `AAAA` para `clara`. Se já existir outro registro co
 Confirme o valor antes da configuração no Search Console:
 
 ```bash
-dig CNAME clara.theparkplan.com +short
+dig CNAME clara.theparkplan.com.br +short
 ```
 
-A resposta esperada é `nanamagnani-b.github.io.`. Em seguida, valide também `https://clara.theparkplan.com/robots.txt` e `https://clara.theparkplan.com/sitemap.xml`.
+A resposta esperada é `nanamagnani-b.github.io.`. Em seguida, valide também `https://clara.theparkplan.com.br/robots.txt` e `https://clara.theparkplan.com.br/sitemap.xml`.
 
 ## Google Search Console
 
 Depois que o HTTPS estiver ativo:
 
-1. adicione a propriedade de prefixo de URL `https://clara.theparkplan.com/` ou use a propriedade de domínio já verificada de `theparkplan.com`;
-2. envie `https://clara.theparkplan.com/sitemap.xml`;
+1. adicione a propriedade de prefixo de URL `https://clara.theparkplan.com.br/` ou use a propriedade de domínio já verificada de `theparkplan.com.br`;
+2. envie `https://clara.theparkplan.com.br/sitemap.xml`;
 3. use a inspeção de URL nas três rotas;
 4. confirme que nenhuma delas exige login e que o canonical exibido corresponde à URL inspecionada.
 
