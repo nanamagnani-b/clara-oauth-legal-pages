@@ -2,14 +2,14 @@ import { access, readFile } from "node:fs/promises";
 
 const root = new URL("../", import.meta.url);
 const pages = [
-  ["index.html", "https://clara.theparkplan.com/"],
-  ["politica-de-privacidade.html", "https://clara.theparkplan.com/politica-de-privacidade"],
-  ["termos-de-servico.html", "https://clara.theparkplan.com/termos-de-servico"],
+  ["index.html", "https://clara.theparkplan.com/", "/"],
+  ["politica-de-privacidade.html", "https://clara.theparkplan.com/politica-de-privacidade", "/politica-de-privacidade/"],
+  ["termos-de-servico.html", "https://clara.theparkplan.com/termos-de-servico", "/termos-de-servico/"],
 ];
 
 const errors = [];
 
-for (const [file, canonical] of pages) {
+for (const [file, canonical, deployedPath] of pages) {
   const html = await readFile(new URL(file, root), "utf8");
   const checks = [
     [/^<!doctype html>/i, "doctype HTML5"],
@@ -34,9 +34,11 @@ for (const [file, canonical] of pages) {
 
   for (const href of html.matchAll(/href="([^"]+)"/gi)) {
     const target = href[1];
-    if (target.startsWith("/") && !target.startsWith("//")) {
-      const path = target.slice(1);
-      const local = target === "/" ? "index.html" : path.includes(".") ? path : `${path}.html`;
+    if (!target.startsWith("#") && !target.startsWith("mailto:")) {
+      const resolved = new URL(target, `https://clara.theparkplan.com${deployedPath}`);
+      if (resolved.origin !== "https://clara.theparkplan.com") continue;
+      const path = resolved.pathname.replace(/^\//, "").replace(/\/$/, "");
+      const local = !path ? "index.html" : path.includes(".") ? path : `${path}.html`;
       try {
         await access(new URL(local, root));
       } catch {

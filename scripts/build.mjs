@@ -10,8 +10,6 @@ await mkdir(dist, { recursive: true });
 
 const staticFiles = [
   "index.html",
-  "politica-de-privacidade.html",
-  "termos-de-servico.html",
   "styles.css",
   "robots.txt",
   "sitemap.xml",
